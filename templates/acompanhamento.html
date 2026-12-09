@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block c %}<h2>Acompanhamento</h2><p class="mut" style="margin-top:-.6rem">O SAGE aponta quem pode estar em risco. A equipe decide: acompanhar ou descartar.</p>
+<div class="grid"><div class="card k" style="border-color:var(--medio)"><b>{{nsus}}</b><span>Suspeitas aguardando decisão</span></div><div class="card k" style="border-color:var(--pri)"><b>{{ac|length}}</b><span>Em acompanhamento</span></div><div class="card k" style="border-color:var(--baixo)"><b>{{rs}}</b><span>Casos resolvidos</span></div></div>
+<div class="card"><h3>Suspeitas do SAGE {% if nsus>12 %}<span class="mut" style="font-weight:400;font-size:.9rem">(12 de maior risco entre {{nsus}})</span>{% endif %}</h3>
+{% for a in sus %}<div class="sus"><div><a href="/alunos/{{a.id}}"><b>{{a.nome}}</b></a> · turma {{a.turma}} <span class="tag {{a.faixa}}">{{'alta confiança' if a.prob>=0.6 else 'média confiança'}} · {{(a.prob*100)|round|int}}%</span>
+<div class="mut" style="font-size:.88rem">{% if a.fatores %}Pesam mais: {{a.fatores|map(attribute='fator')|join(', ')}}.{% else %}Sem fator isolado em destaque.{% endif %} Frequência {{a.frequencia_perc}}%, média {{a.media_notas}}.</div></div>
+<form method="post" action="/alunos/{{a.id}}/acao"><input type="text" name="nota" placeholder="Observação (opcional)"><button name="acao" value="acompanhar">Acompanhar</button><button class="sec" name="acao" value="descartar">Descartar</button></form></div>
+{% else %}<p class="mut">Nenhuma suspeita pendente. {% if u.papel=='admin' %}Importe dados ou aguarde novos lançamentos no diário.{% endif %}</p>{% endfor %}</div>
+<div class="card"><h3>Em acompanhamento</h3>{% for a in ac %}<div class="sus"><div><a href="/alunos/{{a.id}}"><b>{{a.nome}}</b></a> · turma {{a.turma}} <span class="tag {{a.faixa}}">{{(a.prob*100)|round|int}}%</span>
+<div class="step"><i></i><u></u><span>Identificado</span><u></u><i></i><span><b style="color:var(--ink)">Em acompanhamento</b></span><u class="o"></u><i class="o"></i><span>Resolvido</span></div></div>
+<form method="post" action="/alunos/{{a.id}}/acao"><input type="text" name="nota" placeholder="Como foi resolvido?"><button name="acao" value="resolver">Marcar como resolvido</button></form></div>
+{% else %}<p class="mut">Ninguém em acompanhamento no momento.</p>{% endfor %}</div>{% endblock %}

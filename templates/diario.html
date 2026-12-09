@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block c %}<h2>Diário eletrônico</h2><form class="tools" method="get"><select name="turma" onchange="this.form.submit()" aria-label="Turma">{% for t in turmas %}<option {{'selected' if t==tu}}>{{t}}</option>{% endfor %}</select><span class="mut">Lance as faltas acumuladas e a média do bimestre. O risco é recalculado ao salvar.</span></form>
+<form method="post" class="card"><input type="hidden" name="turma" value="{{tu}}"><table><tr><th>Aluno</th><th>Aulas dadas</th><th>Faltas</th><th>Faltas seguidas</th><th>Média (0-10)</th><th>Risco atual</th></tr>
+{% for a in rows %}<tr><td><a href="/alunos/{{a.id}}">{{a.nome}}</a></td><td><input name="a_{{a.id}}" type="number" min="1" value="{{a.aulas}}"></td><td><input name="f_{{a.id}}" type="number" min="0" value="{{a.faltas}}"></td>
+<td><input name="c_{{a.id}}" type="number" min="0" value="{{a.faltas_consecutivas}}"></td><td><input name="m_{{a.id}}" type="number" step="0.1" min="0" max="10" value="{{a.media_notas}}"></td><td><span class="tag {{a.faixa}}">{{NOME[a.faixa]}}</span></td></tr>{% endfor %}</table>
+<p><button>Salvar diário</button></p></form>{% endblock %}

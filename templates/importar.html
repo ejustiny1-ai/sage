@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block c %}<h2>Importar dados</h2><div class="row"><form class="card" method="post" enctype="multipart/form-data" id="f"><h3>1. Escolha a planilha (.csv ou .xlsx)</h3>
+<label class="drop" id="dz" for="arq">Clique aqui ou arraste o arquivo<br><span id="nm" style="font-weight:400"></span></label><input type="file" id="arq" name="arquivo" accept=".csv,.xlsx" required hidden>
+<h3 style="margin-top:1.2rem">2. Como importar</h3><label style="color:var(--ink)"><input type="checkbox" name="substituir" checked> Substituir os dados atuais (desmarque para somar aos alunos já cadastrados)</label>
+<p><button>Importar e calcular riscos</button></p></form>
+<div class="card"><h3>Colunas aceitas</h3><table><tr><td><b>serie, idade</b></td><td>obrigatórias</td></tr><tr><td><b>frequencia_perc</b></td><td>0 a 100</td></tr><tr><td><b>faltas_consecutivas</b></td><td>número</td></tr><tr><td><b>media_notas</b></td><td>0 a 10</td></tr>
+<tr><td><b>distorcao_idade_serie, usa_transporte</b></td><td>0 ou 1</td></tr><tr><td><b>nome, turma, matricula</b></td><td>opcionais</td></tr></table>
+<p class="mut">Sem a coluna turma, os alunos são distribuídos em A, B e C dentro de cada série. Sem nome, usa-se "Aluno" + o id_aluno. Separador ; ou , é reconhecido sozinho.</p><a class="btn sec" href="/planilha-modelo">Baixar planilha de exemplo</a></div></div>
+<script>const a=document.getElementById('arq'),d=document.getElementById('dz');a.onchange=()=>document.getElementById('nm').textContent=a.files[0]?.name||'';
+['dragover','dragleave','drop'].forEach(e=>d.addEventListener(e,x=>{x.preventDefault();d.classList.toggle('on',e=='dragover');if(e=='drop'){a.files=x.dataTransfer.files;a.onchange()}}))</script>{% endblock %}
